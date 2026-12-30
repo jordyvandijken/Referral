@@ -20,13 +20,13 @@ public class RefReload extends CommandBase {
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
 		// reload config
 		core.reloadConfig();
+		core.config = new ConfigManager();
 		core.milestone.LoadRewards();
 		
 		// reload things
 		core.db.CloseConnection();
 		core.db = new Database();
-		core.rInvites = new ReferralInvites();		
-		core.config = new ConfigManager();
+		core.rInvites = new ReferralInvites();
 				
 		Utils.SendMessage(sender, "&6[Referral] &fReloaded");
 		
