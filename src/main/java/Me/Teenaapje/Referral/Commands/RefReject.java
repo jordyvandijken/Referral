@@ -31,6 +31,11 @@ public class RefReject extends CommandBase {
 		}
 		
 		Player reject = core.GetPlayer(args[1]);
+
+		if (reject == null) {
+			Utils.SendMessage(sender, core.config.notOnline.replace("%player_name%", args[1]));
+			return false;
+		}
 		
 		// check if is in list
 		if (!core.rInvites.IsInList(sender.getName(), args[1])) {

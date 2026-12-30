@@ -15,6 +15,10 @@ public class ReferralMilestone {
 	
 	public void LoadRewards() {
 		rewards.clear();
+
+		if (core.config.rewards == null) {
+			return;
+		}
 		
 		for (String key : core.config.rewards.getKeys(false)) {
 			Reward reward = new Reward (

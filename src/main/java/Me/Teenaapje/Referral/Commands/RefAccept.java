@@ -27,6 +27,11 @@ public class RefAccept extends CommandBase {
 		
 		Player player = (Player)sender;
 		Player target = core.GetPlayer(args[1]);
+
+		if (target == null) {
+			Utils.SendMessage(player, core.config.notOnline.replace("%player_name%", args[1]));
+			return false;
+		}
 				
 		// is it the same
 		if (Utils.IsPlayerSelf(player, target)) {
