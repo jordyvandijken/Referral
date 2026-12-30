@@ -339,7 +339,7 @@ public class Database {
 				return 0;
 			}	
 			
-			PreparedStatement statement = getConnection().prepareStatement("SELECT count(*) as total from user WHERE REFERRED=?");
+			PreparedStatement statement = getConnection().prepareStatement("SELECT count(*) as total from " + table + " WHERE REFERRED=?");
 			
 			statement.setString(1, playerUUID);
 			
@@ -362,15 +362,8 @@ public class Database {
 	public List<TopPlayer> GetTopPlayers (int min, int max) {
 		List<TopPlayer> topPlayer = new ArrayList<TopPlayer>();
 		try {
-			PreparedStatement statement;
-			
-			if (dboption.compareTo("mysql") == 0) {
-				statement = getConnection().prepareStatement("SELECT U.UUID, U.NAME, (SELECT count(*)from " + table + " US WHERE US.REFERRED=U.UUID) as REFTOTAL "
-						+ " FROM " + table + " U ORDER BY REFTOTAL DESC, NAME ASC LIMIT ?, ?");
-			} else {
-				statement = getConnection().prepareStatement("SELECT U.UUID, U.NAME, (SELECT count(*)from [" + table + "] US WHERE US.REFERRED=U.UUID) as REFTOTAL "
-						+ " FROM " + table + " U ORDER BY REFTOTAL DESC, NAME ASC LIMIT ?, ?");
-			}
+			PreparedStatement statement = getConnection().prepareStatement("SELECT U.UUID, U.NAME, (SELECT count(*)from " + table + " US WHERE US.REFERRED=U.UUID) as REFTOTAL "
+					+ " FROM " + table + " U ORDER BY REFTOTAL DESC, NAME ASC LIMIT ?, ?");
 				
 			statement.setInt(1, min);
 			statement.setInt(2, max);
@@ -403,7 +396,7 @@ public class Database {
 				return 0;
 			}	
 			
-			PreparedStatement statement = getConnection().prepareStatement("SELECT LASTREWARD as amount from user WHERE REFERRED=?");
+			PreparedStatement statement = getConnection().prepareStatement("SELECT LASTREWARD as amount from " + table + " WHERE REFERRED=?");
 			
 			statement.setString(1, playerUUID);
 			
@@ -429,7 +422,7 @@ public class Database {
 				return 0;
 			}	
 			
-			PreparedStatement statement = getConnection().prepareStatement("SELECT count(*) as total from user WHERE USERIP=? and not UUID=?");
+			PreparedStatement statement = getConnection().prepareStatement("SELECT count(*) as total from " + table + " WHERE USERIP=? and not UUID=?");
 			
 			statement.setString(1, ip);
 			statement.setString(2, playerUUID);
