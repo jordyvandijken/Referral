@@ -1,7 +1,6 @@
 package Me.Teenaapje.Referral.Commands;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 import org.bukkit.command.Command;
@@ -9,7 +8,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import Me.Teenaapje.Referral.ReferralCore;
 
@@ -42,27 +40,18 @@ public class CommandManager implements CommandExecutor, TabExecutor {
 	
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-		new BukkitRunnable() {
-			@Override
-			public void run() {
-				if (args.length >= 1) {
-					// go through all command
-					for (Iterator<CommandBase> iterator = commands.iterator(); iterator.hasNext();) {
-						CommandBase commandBase = (CommandBase) iterator.next();
-						
-						if (commandBase.command.compareToIgnoreCase(args[0]) == 0 && commandBase.CanUse(sender, true)) {
-							commandBase.onCommand(sender, cmd, label, args);
-							return;
-						}
-					}
-				}
-				if (mainCommand.CanUse(sender, true)) {
-					mainCommand.onCommand(sender, cmd, label, args);
+		if (args.length >= 1) {
+			// go through all command
+			for (CommandBase commandBase : commands) {
+				if (commandBase.command.compareToIgnoreCase(args[0]) == 0 && commandBase.CanUse(sender, true)) {
+					commandBase.onCommand(sender, cmd, label, args);
+					return true;
 				}
 			}
-		}.runTaskAsynchronously(core);
-		
-		
+		}
+		if (mainCommand.CanUse(sender, true)) {
+			mainCommand.onCommand(sender, cmd, label, args);
+		}
 		return true;
 	}
 	
@@ -71,9 +60,7 @@ public class CommandManager implements CommandExecutor, TabExecutor {
     	ArrayList<String> availableCommands = new ArrayList<String>();
     	
     	// go through commands
-    	for (Iterator<CommandBase> iterator = commands.iterator(); iterator.hasNext();) {
-			CommandBase commandBase = (CommandBase) iterator.next();
-			
+		for (CommandBase commandBase : commands) {
 			if (commandBase.CanUse(sender, false)) {
 				// if args fits command
 				if (args.length <= 1 && commandBase.command.toLowerCase().contains(args[0].toLowerCase())) {
@@ -99,8 +86,5 @@ public class CommandManager implements CommandExecutor, TabExecutor {
 		}
     	
     	return availableCommands;
-
-
-        //return null;
     }
 }
